@@ -1,0 +1,26 @@
+services:
+  doogros:
+    build:
+      context: .
+      args:
+        USER_UID: 1000
+        USER_GID: 1000
+
+    container_name: doogros
+
+    network_mode: host
+
+    environment:
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY}
+      - XDG_RUNTIME_DIR=/tmp
+      - QT_QPA_PLATFORM=wayland
+      - QT_X11_NO_MITSHM=1
+
+    volumes:
+      - ${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY}:/tmp/${WAYLAND_DISPLAY}
+      - /home/scpv57/work/doog_ros2:/home/doogros/doogros
+
+    stdin_open: true
+    tty: true
+
+    command: sleep infinity
